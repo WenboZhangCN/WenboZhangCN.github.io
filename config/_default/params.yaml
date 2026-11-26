@@ -3,8 +3,8 @@ hugoblox:
   identity:
     name: Wenbo Zhang
     type: person
-    tagline: "Human-Centered Wearable and Ubiquitous Intelligence"
-    description: "Wenbo Zhang (张文博) is a PhD candidate at South China University of Technology working on human-centered wearable and ubiquitous intelligence, multimodal human sensing, and interactive systems for movement and health."
+    tagline: "Human-Centred Sensing, Modelling and Interaction"
+    description: "Wenbo Zhang (张文博) studies how wearable sensors reveal muscle effort, loading and hand force, and how feedback can help people adjust their movements."
   theme:
     mode: light
     pack: default

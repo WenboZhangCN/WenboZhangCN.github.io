@@ -11,15 +11,8 @@
   <div class="wr-hero-wrap">
     <div class="wr-container wr-hero">
       <div class="wr-hero-copy">
-        {{ with $content.hero.event }}
-          <a class="wr-event" href="{{ .url | safeURL }}" target="_blank" rel="noopener">
-            <span class="wr-event-date">{{ .date }}</span>
-            <span>{{ .text }}</span>
-          </a>
-        {{ end }}
-
-        <p class="wr-name">{{ $content.hero.name }}</p>
-        <h1>{{ $content.hero.title }}</h1>
+        <h1>{{ $content.hero.name }}</h1>
+        <p class="wr-research-title">{{ $content.hero.title }}</p>
         <p class="wr-role">{{ $content.hero.role }}</p>
         <p class="wr-intro">{{ $content.hero.text }}</p>
 
@@ -43,39 +36,11 @@
     </div>
   </div>
 
-  <section id="talks" class="wr-section wr-talks-section" aria-labelledby="talks-title">
-    <div class="wr-container">
-      <div class="wr-section-head wr-section-head-row">
-        <div>
-          <p class="wr-section-kicker">Upcoming</p>
-          <h2 id="talks-title">{{ $content.talks.title }}</h2>
-        </div>
-        <p>{{ $content.talks.subtitle }}</p>
-      </div>
-
-      <div class="wr-talks-grid">
-        {{ range $content.talks.items }}
-          <article class="wr-talk">
-            <div class="wr-talk-meta">
-              <span>{{ .kind }}</span>
-              <time>{{ .date }}</time>
-            </div>
-            <h3><a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
-            <p class="wr-talk-venue">{{ .venue }}</p>
-            <p>{{ .text }}</p>
-            <a class="wr-text-link" href="{{ .url | safeURL }}" target="_blank" rel="noopener">Program details</a>
-          </article>
-        {{ end }}
-      </div>
-    </div>
-  </section>
-
   <section id="research" class="wr-section wr-agenda-section" aria-labelledby="research-title">
     <div class="wr-container">
       <div class="wr-section-head">
         <p class="wr-section-kicker">Research</p>
         <h2 id="research-title">{{ $content.agenda.title }}</h2>
-        <p>{{ $content.agenda.subtitle }}</p>
       </div>
 
       <div class="wr-agenda-grid">
@@ -100,7 +65,6 @@
           <p class="wr-section-kicker">Selected systems</p>
           <h2 id="featured-title">{{ $content.featured.title }}</h2>
         </div>
-        <p>{{ $content.featured.subtitle }}</p>
       </div>
 
       <div class="wr-featured-grid">
@@ -131,29 +95,19 @@
           </article>
         {{ end }}
       </div>
-    </div>
-  </section>
 
-  <section id="papers" class="wr-section wr-publications-section" aria-labelledby="papers-title">
-    <div class="wr-container wr-narrow-container">
-      <div class="wr-section-head wr-section-head-row">
-        <div>
-          <p class="wr-section-kicker">Research outputs</p>
-          <h2 id="papers-title">{{ $content.publications.title }}</h2>
-        </div>
-        <a class="wr-text-link" href="/publications/">View all publications</a>
+      <div id="papers" class="wr-related-work">
+        <ul class="wr-publication-list">
+          {{ range $content.featured.related }}
+            <li>
+              <h3><a class="wr-publication-title" href="{{ .url | safeURL }}">{{ .title }}</a></h3>
+              <p class="wr-publication-venue">{{ .venue }}</p>
+              <p>{{ .text }}</p>
+            </li>
+          {{ end }}
+        </ul>
+        <a class="wr-text-link" href="/publications/">All publications</a>
       </div>
-
-      <ol class="wr-publication-list">
-        {{ range $content.publications.items }}
-          <li>
-            <a class="wr-publication-title" href="{{ .url | safeURL }}">{{ .title }}</a>
-            <div class="wr-publication-authors">{{ .authors | markdownify }}</div>
-            <div class="wr-publication-venue">{{ .venue }}</div>
-          </li>
-        {{ end }}
-      </ol>
-      <p class="wr-equal-note"><sup>*</sup> Equal contribution.</p>
     </div>
   </section>
 
@@ -164,7 +118,7 @@
         <h2 id="updates-title">{{ $content.updates.title }}</h2>
       </div>
 
-      <div class="wr-updates-list">
+      <div class="wr-updates-list" id="talks">
         {{ range $content.updates.items }}
           <article class="wr-update">
             <time datetime="{{ .datetime }}">{{ .date }}</time>

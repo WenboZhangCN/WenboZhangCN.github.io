@@ -10,11 +10,11 @@ authors:
   - Jagmohan Chauhan
   - Yang Gao
   - Zhanpeng Jin
-date: "2026-06-01T00:00:00Z"
-publishDate: "2026-06-01T00:00:00Z"
+date: "2026-09-30T00:00:00Z"
+publishDate: "2026-09-30T00:00:00Z"
 publication_types: ["article-journal"]
-publication: "Accepted at *Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies*"
-publication_short: "Accepted, ACM IMWUT, 2026"
+publication: "*Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies*, 10(3), Article 190, pp. 1–34 (2026)"
+publication_short: "ACM IMWUT, 10(3), Article 190, 2026"
 abstract: "MuscleSense studies real-time wearable feedback for muscle effort awareness, making muscle activation audible for eyes-free in-the-loop regulation."
 summary: "A real-time auditory biofeedback system for eyes-free muscle-effort regulation from sparse wearable sensing."
 tags:
@@ -25,9 +25,6 @@ featured: true
 hugoblox:
   ids:
     doi: 10.1145/3831987
-links:
-  - type: doi
-    url: https://doi.org/10.1145/3831987
 image:
   caption: ""
   focal_point: ""

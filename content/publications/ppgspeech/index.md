@@ -18,8 +18,8 @@ author_notes:
   - ''
   - ''
   - ''
-date: "2026-02-01T00:00:00Z"
-publishDate: "2026-02-01T00:00:00Z"
+date: "2026-02-15T00:00:00Z"
+publishDate: "2025-12-01T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "In *IEEE Internet of Things Journal*, 13(4), pp. 6692-6703"
 publication_short: "IEEE Internet of Things Journal, 2026"
@@ -30,7 +30,9 @@ tags:
   - Silent Speech Interface
   - Photoplethysmography
 featured: true
-links: []
+hugoblox:
+  ids:
+    doi: 10.1109/JIOT.2025.3639152
 image:
   caption: ""
   focal_point: ""

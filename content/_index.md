@@ -1,12 +1,12 @@
 ---
 title: ''
-summary: 'Wenbo Zhang (张文博) is a PhD candidate at South China University of Technology working on human-centered wearable and ubiquitous intelligence, multimodal human sensing, and interactive systems for movement and health.'
+summary: 'Wenbo Zhang (张文博) studies how wearable sensors reveal muscle effort, loading and hand force, and how feedback can help people adjust their movements.'
 date: 2026-10-06
 type: landing
 
 seo:
-  title: 'Wenbo Zhang | Human-Centered Wearable and Ubiquitous Intelligence'
-  description: 'Wenbo Zhang (张文博) is a PhD candidate at South China University of Technology working on human-centered wearable and ubiquitous intelligence, multimodal human sensing, and interactive systems for movement and health.'
+  title: 'Wenbo Zhang | Human-Centred Sensing, Modelling and Interaction'
+  description: 'Wenbo Zhang (张文博) studies how wearable sensors reveal muscle effort, loading and hand force, and how feedback can help people adjust their movements.'
 
 design:
   spacing: '0'
@@ -17,15 +17,11 @@ sections:
     content:
       hero:
         name: Wenbo Zhang · 张文博
-        title: Human-Centered Wearable and Ubiquitous Intelligence
-        role: PhD Candidate at SCUT · Visiting Researcher at UCL (Mar-Aug 2026)
-        text: Wearable sensing has become good at recognising movement, but health and interaction often depend on states we cannot observe directly - muscle activation, loading, and force. I develop multimodal systems that recover these states from practical sensors and turn them into interpretable feedback and context for human-centered wearable agents.
+        title: Human-Centred Sensing, Modelling and Interaction
+        role: PhD Candidate, South China University of Technology · Former Visiting PhD Researcher, UCL (Mar–Aug 2026)
+        text: Two movements can look alike while placing very different demands on the body. I use wearable sensors and machine learning to study what movement alone cannot tell us, from muscle effort during exercise to grip force during hand–object interaction. I also design feedback that people can use while moving, such as sound that helps them notice changes in effort without looking at a screen.
         image: home/wenbo-campus.jpg
         image_alt: Wenbo Zhang standing in front of a historic university building
-        event:
-          date: '12 & 14 Oct 2026 · Shanghai'
-          text: Presenting HALO-Agent and MuscleSense at UbiComp/ISWC
-          url: https://www.ubicomp.org/ubicomp-iswc-2026/
         actions:
           - text: Publications
             url: /publications/
@@ -38,49 +34,30 @@ sections:
             url: mailto:wb.zhang210@outlook.com
             style: secondary
 
-      talks:
-        title: Two Presentations at UbiComp/ISWC 2026
-        subtitle: From body-state representation for wearable agents to real-time feedback for muscle-effort regulation.
-        items:
-          - kind: Workshop paper
-            date: 12 Oct 2026 · 16:46-16:54
-            title: 'Beyond Sensor Streams: HALO-Agent as a Body-State Representation Layer for Wearable Agents'
-            venue: WearAgent 2026 · Shanghai
-            text: A body-state representation layer that connects continuous wearable sensing with context-aware agent reasoning.
-            url: https://wearagent.github.io/
-          - kind: IMWUT paper
-            date: 14 Oct 2026 · 16:00-17:30
-            title: 'MuscleSense: Making Muscle Effort Audible for Eyes-Free In-the-Loop Regulation'
-            venue: 'Session D5: Sports Injury and Performance · Yangtze Hall'
-            text: A real-time auditory biofeedback system for perceiving and regulating lower-limb muscle effort during exercise.
-            url: https://www.ubicomp.org/ubicomp-iswc-2026/accepted-papers/
-
       agenda:
         title: Research Questions
-        subtitle: I study how everyday sensors can recover consequential human states and support timely, reliable interaction.
         items:
-          - title: Sense
-            text: How can sparse wearables capture movement, physiology, and physical interaction outside controlled laboratories?
-            projects: PressInPose · Motion2Press · PPGSpeech
-          - title: Infer
-            text: How can multimodal models recover muscle activation, loading, pressure, and force that cannot be observed directly?
+          - title: Inferring body states
+            text: When two movements look alike, which wearable signals reveal differences in muscle activation, loading or force?
             projects: KineticsSense · HALO · WatchForce
-          - title: Interact
-            text: How can inferred body states become low-burden feedback and useful context for personalized wearable agents?
+          - title: Reliability across users
+            text: How much calibration does a model need when a different person wears the sensors, changes their placement or tries a new movement?
+            projects: WatchForce · PPGSpeech
+          - title: Feedback during movement
+            text: When should a system give feedback, and in what form, so that a person can adjust their movement while staying focused on the task?
             projects: MuscleSense · HALO-Agent
         summary: The central challenge is to learn from expensive lab-grade ground truth while keeping sensing sparse, calibration practical, and feedback useful in everyday settings.
 
       featured:
         title: Featured Work
-        subtitle: Four systems that define my current research direction across sensing, state inference, and closed-loop interaction.
         items:
           - title: MuscleSense
             image: research/musclesense.png
             alt: MuscleSense auditory biofeedback system overview
-            status: Accepted
-            tone: accepted
+            status: Published
+            tone: published
             venue: ACM IMWUT 2026
-            text: Making muscle effort audible for eyes-free, in-the-loop regulation during lower-limb exercise.
+            text: Thigh-worn sensors turn changes in muscle effort into sound so people can adjust their movement during lower-limb exercise.
             url: /publications/musclesense/
             links:
               - text: Publication
@@ -90,19 +67,6 @@ sections:
                 external: true
               - text: Project
                 url: /projects/musclesense/
-          - title: HALO
-            image: research/halo.png
-            alt: HALO hidden activation-loading state inference overview
-            status: Accepted
-            tone: accepted
-            venue: ACM IMWUT 2026
-            text: Organising muscle activation and biomechanical loading into interpretable body states.
-            url: /publications/halo/
-            links:
-              - text: Publication
-                url: /publications/halo/
-              - text: Project
-                url: /projects/halo/
           - title: KineticsSense
             image: research/kineticssense.png
             alt: KineticsSense multimodal wearable sensing framework
@@ -117,56 +81,43 @@ sections:
               - text: DOI
                 url: https://doi.org/10.1145/3749462
                 external: true
-          - title: WatchForce
-            image: research/watchforce.png
-            alt: WatchForce wrist-worn PPG and IMU hand-force estimation framework
-            status: Published
-            tone: published
-            venue: Computer Methods and Programs in Biomedicine, 2026
-            text: Estimating hand force from wrist-worn PPG and IMU sensing.
-            url: /publications/watchforce/
+          - title: HALO
+            image: research/halo.png
+            alt: HALO hidden activation-loading state inference overview
+            status: Accepted
+            tone: accepted
+            venue: ACM IMWUT 2026
+            text: Organising muscle activation and biomechanical loading into interpretable body states.
+            url: /publications/halo/
             links:
               - text: Publication
-                url: /publications/watchforce/
-
-      publications:
-        title: Selected Publications
-        items:
-          - title: 'HALO: Inferring Hidden Activation-Loading Organization from Sparse Wearables'
-            authors: '**Wenbo Zhang**, Xingying Yan, Chenxu Zhang, Dong Huitian, Haoyang Li, Chenxu Zhu, Yang Gao, Jagmohan Chauhan, Zhanpeng Jin.'
-            venue: Accepted, ACM IMWUT, 2026
-            url: /publications/halo/
-          - title: 'MuscleSense: Making Muscle Effort Audible for Eyes-Free In-the-Loop Regulation'
-            authors: '**Wenbo Zhang**, Chenxu Zhang, Xingying Yan, Guanyu Xin, Yu He, Wenkang Zhang, Jagmohan Chauhan, Yang Gao, Zhanpeng Jin.'
-            venue: Accepted, ACM IMWUT, 2026
-            url: /publications/musclesense/
-          - title: 'Beyond Sensor Streams: HALO-Agent as a Body-State Representation Layer for Wearable Agents'
-            authors: '**Wenbo Zhang**, Yuan Gao, Dong Huitian, Chenxu Zhu, Chenxu Zhang, Wenkang Zhang, Yang Gao, Jagmohan Chauhan, Zhanpeng Jin.'
-            venue: WearAgent Workshop, ACM UbiComp/ISWC, 2026
-            url: /publications/halo-agent/
-          - title: 'WatchForce: Wearables Can Tell How Strong You Grasp From Your Wrist'
-            authors: 'Lingde Hu\*, **Wenbo Zhang**\*, Seokmin Choi, Yang Gao, Zhanpeng Jin.'
+                url: /publications/halo/
+              - text: Project
+                url: /projects/halo/
+        related:
+          - title: WatchForce
             venue: Computer Methods and Programs in Biomedicine, 2026
+            text: A wrist-worn PPG sensor and an IMU estimate hand force during grasping.
             url: /publications/watchforce/
-          - title: 'PPGSpeech: A Wearable Silent Speech Interface Leveraging Neck-Worn Photoplethysmography'
-            authors: 'Lingde Hu\*, **Wenbo Zhang**\*, Wenkang Zhang, Yu He, Seokmin Choi, Yang Gao, Jagmohan Chauhan, Zhanpeng Jin.'
+          - title: PPGSpeech
             venue: IEEE Internet of Things Journal, 2026
+            text: A neck-worn optical sensor detects the small movements of silent articulation to recognise spoken commands without audible speech.
             url: /publications/ppgspeech/
-          - title: 'KineticsSense: A Multimodal Wearable Sensor Framework for Modeling Lower-Limb Motion Kinetics'
-            authors: '**Wenbo Zhang**, Chenxu Zhang, Yang Gao, Zhanpeng Jin.'
-            venue: ACM IMWUT, 2025
-            url: /publications/kineticssense/
+          - title: HALO-Agent
+            venue: WearAgent workshop paper, UbiComp/ISWC 2026
+            text: A body-state representation gives wearable agents context about a person's movement and effort.
+            url: /publications/halo-agent/
 
       updates:
         title: Latest Updates
         items:
           - date: 14 Oct 2026
             datetime: 2026-10-14
-            text: Presenting MuscleSense in the Sports Injury and Performance session at ACM UbiComp/ISWC 2026 in Shanghai.
+            text: MuscleSense featured in the Sports Injury and Performance session at ACM UbiComp/ISWC 2026 in Shanghai.
             url: https://www.ubicomp.org/ubicomp-iswc-2026/accepted-papers/
           - date: 12 Oct 2026
             datetime: 2026-10-12
-            text: Presenting HALO-Agent at the WearAgent 2026 workshop, co-located with ACM UbiComp/ISWC 2026.
+            text: HALO-Agent was on the programme at WearAgent, the UbiComp/ISWC 2026 workshop on personal wearable agents.
             url: https://wearagent.github.io/
           - date: Oct 2026
             datetime: 2026-10
