@@ -108,6 +108,10 @@ sections:
             text: A body-state representation gives wearable agents context about a person's movement and effort.
             url: /publications/halo-agent/
 
+      service:
+        title: Academic Service
+        text: 'Invited to review for [*Information Fusion*](https://www.sciencedirect.com/journal/information-fusion) (2026).'
+
       updates:
         title: Latest Updates
         items:

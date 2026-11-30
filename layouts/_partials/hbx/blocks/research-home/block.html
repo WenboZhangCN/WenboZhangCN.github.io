@@ -111,6 +111,15 @@
     </div>
   </section>
 
+  {{ with $content.service }}
+    <section id="service" class="wr-section wr-service-section" aria-labelledby="service-title">
+      <div class="wr-container wr-narrow-container">
+        <h2 id="service-title">{{ .title }}</h2>
+        <p>{{ .text | markdownify }}</p>
+      </div>
+    </section>
+  {{ end }}
+
   <section id="news" class="wr-section wr-updates-section" aria-labelledby="updates-title">
     <div class="wr-container wr-narrow-container">
       <div class="wr-section-head">

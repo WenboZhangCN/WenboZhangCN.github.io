@@ -541,6 +541,21 @@ body {
   vertical-align: super;
 }
 
+.wr-section.wr-service-section {
+  padding: 40px 0;
+  border-top: 1px solid var(--wr-line);
+}
+
+.wr-service-section p {
+  margin: 12px 0 0;
+  color: var(--wr-muted);
+}
+
+.wr-service-section a {
+  color: var(--wr-primary);
+  text-decoration: underline;
+}
+
 .wr-updates-section {
   background: #fff;
 }
