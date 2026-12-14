@@ -1,10 +1,10 @@
 ---
-title: "HALO: Inferring Hidden Activation-Loading Organization from Sparse Wearables"
+title: "HALO: Inferring Hidden Activation–Loading Organization from Sparse Wearables"
 authors:
   - me
   - Xingying Yan
   - Chenxu Zhang
-  - Dong Huitian
+  - Huitian Dong
   - Haoyang Li
   - Chenxu Zhu
   - Yang Gao
@@ -12,10 +12,11 @@ authors:
   - Zhanpeng Jin
 date: "2026-05-01T00:00:00Z"
 publishDate: "2026-05-01T00:00:00Z"
+hide_date: true
 publication_types: ["article-journal"]
-publication: "Accepted at *Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies*"
+publication: "Accepted in October 2026 by *Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies*"
 publication_short: "Accepted, ACM IMWUT, 2026"
-abstract: "HALO investigates hidden activation-loading organization from sparse wearable signals, connecting motion, pressure, loading, and muscle activation."
+abstract: "HALO investigates hidden activation-loading organization from sparse wearable signals, using thigh motion and surface electromyography to estimate how muscle activation and loading relate."
 summary: "Inferring hidden activation-loading organization behind observable movement from sparse wearable sensing."
 tags:
   - Wearable Sensing

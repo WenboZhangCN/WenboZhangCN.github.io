@@ -11,15 +11,17 @@
   <div class="wr-hero-wrap">
     <div class="wr-container wr-hero">
       <div class="wr-hero-copy">
-        <h1>{{ $content.hero.name }}</h1>
+        <h1>{{ $content.hero.name }}{{ with $content.hero.native_name }} <span lang="zh-Hans">{{ . }}</span>{{ end }}</h1>
         <p class="wr-research-title">{{ $content.hero.title }}</p>
-        <p class="wr-role">{{ $content.hero.role }}</p>
+        <p class="wr-role">{{ $content.hero.role }}<br>{{ $content.hero.visit }}</p>
         <p class="wr-intro">{{ $content.hero.text }}</p>
 
+        <p class="wr-intro">{{ $content.hero.vision }}</p>
         <div class="wr-actions" aria-label="Profile links">
           {{ range $content.hero.actions }}
             <a class="wr-button {{ if eq .style "primary" }}wr-button-primary{{ else }}wr-button-secondary{{ end }}"
                href="{{ .url | safeURL }}"
+               {{ with .download }}download="{{ . }}"{{ end }}
                {{ if .external }}target="_blank" rel="noopener"{{ end }}>
               {{ .text }}
             </a>
@@ -39,7 +41,7 @@
   <section id="research" class="wr-section wr-agenda-section" aria-labelledby="research-title">
     <div class="wr-container">
       <div class="wr-section-head">
-        <p class="wr-section-kicker">Research</p>
+        <p class="wr-section-kicker">Beyond Motion</p>
         <h2 id="research-title">{{ $content.agenda.title }}</h2>
       </div>
 
@@ -54,71 +56,73 @@
         {{ end }}
       </div>
 
-      <p class="wr-agenda-summary">{{ $content.agenda.summary }}</p>
     </div>
   </section>
 
   <section id="featured-work" class="wr-section wr-featured-section" aria-labelledby="featured-title">
     <div class="wr-container">
       <div class="wr-section-head wr-section-head-row">
-        <div>
-          <p class="wr-section-kicker">Selected systems</p>
-          <h2 id="featured-title">{{ $content.featured.title }}</h2>
-        </div>
+        <h2 id="featured-title">{{ $content.featured.title }}</h2>
+        <a class="wr-text-link" href="/publications/">All publications</a>
       </div>
-
-      <div class="wr-featured-grid">
+      <div id="papers" class="wr-featured-grid">
         {{ range $item := $content.featured.items }}
-          {{ $figure := resources.Get (printf "media/%s" .image) }}
-          {{ if and $figure (ne $figure.MediaType.SubType "svg") }}
-            {{ $figure = $figure.Fit "1600x1000 webp q88" }}
-          {{ end }}
+          {{ $paper := site.GetPage (printf "/publications/%s" .slug) }}
+          {{ $figure := $paper.Resources.GetMatch "featured.*" }}
           <article class="wr-work-card">
-            <a class="wr-work-image" href="{{ .url | safeURL }}" aria-label="View {{ .title }}">
-              {{ with $figure }}
+            <a class="wr-work-image" href="{{ $paper.RelPermalink }}" aria-label="View {{ .title }}">
+              {{ with $figure.Fit "1200x800 webp q90" }}
                 <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $item.alt }}" loading="lazy">
               {{ end }}
             </a>
             <div class="wr-work-body">
               <div class="wr-work-meta">
-                <span class="wr-status wr-status-{{ .tone }}">{{ .status }}</span>
                 <span>{{ .venue }}</span>
+                <span>{{ .role }}</span>
               </div>
-              <h3><a href="{{ .url | safeURL }}">{{ .title }}</a></h3>
+              <h3><a href="{{ $paper.RelPermalink }}">{{ .title }}</a></h3>
               <p>{{ .text }}</p>
               <div class="wr-work-links">
-                {{ range .links }}
-                  <a href="{{ .url | safeURL }}" {{ if .external }}target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
+                <a href="{{ $paper.RelPermalink }}">Publication</a>
+                {{ with $paper.Params.hugoblox.ids.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+                {{ range $paper.Params.links }}
+                  {{ if in (slice "arXiv" "Code") .name }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
                 {{ end }}
+                {{ with .project }}<a href="{{ . }}">Project</a>{{ end }}
               </div>
             </div>
           </article>
         {{ end }}
       </div>
+    </div>
+  </section>
 
-      <div id="papers" class="wr-related-work">
-        <ul class="wr-publication-list">
-          {{ range $content.featured.related }}
-            <li>
-              <h3><a class="wr-publication-title" href="{{ .url | safeURL }}">{{ .title }}</a></h3>
-              <p class="wr-publication-venue">{{ .venue }}</p>
-              <p>{{ .text }}</p>
-            </li>
-          {{ end }}
-        </ul>
-        <a class="wr-text-link" href="/publications/">All publications</a>
+  <section id="future" class="wr-section wr-future" aria-labelledby="future-title">
+    <div class="wr-container">
+      <h2 id="future-title">{{ $content.future.title }}</h2>
+      <div class="wr-future-grid">
+        {{ range $content.future.items }}
+          <div>
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
+          </div>
+        {{ end }}
       </div>
     </div>
   </section>
 
-  {{ with $content.service }}
-    <section id="service" class="wr-section wr-service-section" aria-labelledby="service-title">
-      <div class="wr-container wr-narrow-container">
-        <h2 id="service-title">{{ .title }}</h2>
-        <p>{{ .text | markdownify }}</p>
-      </div>
-    </section>
-  {{ end }}
+  <div class="wr-container wr-service-grid">
+    {{ range $id := slice "service" "honours" }}
+      {{ with index $content $id }}
+        <section id="{{ $id }}" class="wr-section wr-service-section" aria-labelledby="{{ $id }}-title">
+          <h2 id="{{ $id }}-title">{{ .title }}</h2>
+          <ul>
+            {{ range .items }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
 
   <section id="news" class="wr-section wr-updates-section" aria-labelledby="updates-title">
     <div class="wr-container wr-narrow-container">
@@ -128,14 +132,14 @@
       </div>
 
       <div class="wr-updates-list" id="talks">
-        {{ range $content.updates.items }}
-          <article class="wr-update">
-            <time datetime="{{ .datetime }}">{{ .date }}</time>
-            <p>
-              {{ .text }}
-              {{ with .url }}<a href="{{ . | safeURL }}" target="_blank" rel="noopener">Event details</a>{{ end }}
-            </p>
-          </article>
+        {{ range first 6 $content.updates.items }}
+          {{ template "research-update" . }}
+        {{ end }}
+        {{ with after 6 $content.updates.items }}
+          <details>
+            <summary class="wr-text-link">Earlier updates ({{ len . }})</summary>
+            {{ range . }}{{ template "research-update" . }}{{ end }}
+          </details>
         {{ end }}
       </div>
     </div>
@@ -156,3 +160,13 @@
     </div>
   </section>
 </div>
+
+{{ define "research-update" }}
+  <article class="wr-update">
+    <time datetime="{{ .datetime }}">{{ .date }}</time>
+    <p>
+      {{ .text }}
+      {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.label | default "Event details" }}</a>{{ end }}
+    </p>
+  </article>
+{{ end }}

@@ -11,8 +11,8 @@ name:
 postnominals: []
 status:
   icon: ""
-role: "PhD Candidate at SCUT<br>Visiting Researcher at UCL, 2026"
-bio: "I develop human-centered wearable systems that recover consequential physical states from multimodal sensing and turn them into useful feedback and interaction.\n"
+role: "PhD Candidate at SCUT<br>Former Visiting PhD Researcher at UCL (Mar–Aug 2026)"
+bio: "I use wearable sensors to study how people move and exert force. I develop personalised models of movement and design feedback that helps people adjust their actions."
 affiliations:
   - name: "South China University of Technology"
     url: "https://www.scut.edu.cn/en/"
@@ -33,10 +33,10 @@ links:
     label: "LinkedIn"
 interests:
   - "Wearable Sensing"
-  - "Mobile Health"
-  - "On-device Intelligence"
+  - "Human Movement Modelling"
+  - "Motor Skill Learning"
   - "Multimodal Learning"
-  - "Human Movement Understanding"
+  - "Human–Computer Interaction"
   - "Closed-loop Feedback"
 education:
   - degree: "Ph.D. Candidate"
@@ -51,12 +51,12 @@ education:
     end: "2023-06-30"
     year: "May 2021 - Jun 2023"
     summary: "Computer Science. Joint graduate research program.\n"
-  - degree: "M.S. in Computer Science"
+  - degree: "Master’s degree in Computer Technology"
     institution: "Hebei University"
     start: "2020-09-01"
     end: "2023-06-30"
     year: "Sep 2020 - Jun 2023"
-    summary: "Graduate study in computer science.\n"
+    summary: "Graduate study in computer technology.\n"
   - degree: "B.S. in Internet of Things Engineering"
     institution: "Hebei University of Science and Technology"
     start: "2016-09-01"
@@ -68,7 +68,7 @@ experience:
     org: "University College London"
     start: "2026-03-01"
     end: "2026-08-31"
-    summary: "Investigating multimodal wearable sensing and machine learning for human motion and muscle effort, with real-time feedback for health and exercise applications. Supervisor: Prof. Jagmohan Chauhan.\n"
+    summary: "Investigating multimodal wearable sensing and machine learning for human motion and muscle effort, with real-time feedback for health and exercise applications. Host: Jagmohan Chauhan.\n"
   - role: "Ph.D. Researcher"
     org: "South China University of Technology"
     start: "2023-09-01"

@@ -12,7 +12,8 @@ sections:
   - block: collection
     content:
       title: Selected Projects
-      text: A focused view of my wearable sensing research line.
+      text: Wearable systems for movement, physical interaction and feedback.
+      count: 0
       filters:
         folders:
           - projects

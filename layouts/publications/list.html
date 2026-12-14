@@ -3,6 +3,27 @@
   <article class="prose prose-slate lg:prose-lg dark:prose-invert prose-a:underline">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
+    {{ range .Params.groups }}
+      <h2>{{ .title }}</h2>
+      <ol class="wr-publication-list">
+        {{ range .papers }}
+          {{ $paper := site.GetPage (printf "/publications/%s" .) }}
+          {{ $notes := $paper.Params.author_notes }}
+          <li>
+            <strong><a href="{{ $paper.RelPermalink }}">{{ $paper.Title }}</a></strong><br>
+            {{- range $i, $name := $paper.Params.authors -}}
+              {{- if $i }}, {{ end -}}
+              {{- if eq $name "me" -}}<strong>{{ site.Title }}</strong>{{- else -}}{{ $name }}{{- end -}}
+              {{- if and $notes (eq (index $notes $i) "Equal contribution") -}}<sup>*</sup>{{- end -}}
+            {{- end -}}.<br>
+            {{ $paper.Params.publication_short }}.
+            {{ with $paper.Params.hugoblox.ids.doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+            {{ range $paper.Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+            {{ with $paper.Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}">Cite</a>{{ end }}
+          </li>
+        {{ end }}
+      </ol>
+    {{ end }}
   </article>
 </div>
 {{ end }}

@@ -18,7 +18,7 @@ date: "2026-07-15T00:00:00Z"
 publishDate: "2026-07-15T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*Computer Methods and Programs in Biomedicine*, 285, Article 109547 (2026)"
-publication_short: "Computer Methods and Programs in Biomedicine, 2026"
+publication_short: "Computer Methods and Programs in Biomedicine, 285, Article 109547, 2026"
 abstract: "WatchForce studies wrist-worn sensing for estimating grasp force, extending wearable intelligence toward physical interaction understanding."
 summary: "Estimating grasp force from wrist-worn wearable signals."
 tags:
@@ -34,8 +34,12 @@ image:
   focal_point: ""
   preview_only: false
 projects:
-  - wearable-movement-understanding
+  - watchforce
 slides: ""
 ---
 
-WatchForce explores whether everyday wearable signals from the wrist can reveal grasp force, supporting unobtrusive assessment of hand-object interaction.
+## Evaluation
+
+In a controlled study with 16 participants, WatchForce classified three levels of hand force with 86.31% accuracy when evaluated across sessions and 78.50% when the test participant was held out of training.
+
+[How WatchForce estimates hand force](/projects/watchforce/)
